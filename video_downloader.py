@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python3 create par badr bechtioui
 """
 Version interactive simplifiée du téléchargeur de vidéos
 """
@@ -20,7 +20,7 @@ def clear_screen():
 
 def download_video():
     clear_screen()
-    print("🎬 TÉLÉCHARGEUR DE VIDÉOS")
+    print("🎬 BADR DOWNLOD VIDEO")
     print("=" * 40)
     
     # Demander l'URL
@@ -142,7 +142,7 @@ def download_video():
 def main():
     while True:
         clear_screen()
-        print("🎬 TÉLÉCHARGEUR DE VIDÉOS")
+        print("🎬 BADR DOWNLOD VIDEO")
         print("=" * 40)
         print("\nPlatformes supportées:")
         print("• YouTube, YouTube Music")
@@ -199,7 +199,7 @@ def main():
             break
         else:
             print("❌ Choix invalide!")
-            input("Appuyez sur Entrée pour continuer...")
+            input("BADR vous remercie, Appuyez sur Entrée pour continuer...")
 
 if __name__ == "__main__":
     main()
