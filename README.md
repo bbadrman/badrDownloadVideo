@@ -1,3 +1,17 @@
+# 🎬 Badr Download Video
+
+## 🌐 Version site web (Vercel)
+
+- `index.html` : l'interface web
+- `api/info.py` : fonction serverless Python qui utilise yt-dlp pour extraire les infos et les liens directs (rien n'est téléchargé sur le serveur, le navigateur télécharge directement depuis la source)
+- `requirements.txt` / `vercel.json` : configuration Vercel
+
+Déployer : `npx vercel --prod`
+
+Limites : pas de conversion MP3 (pas de ffmpeg sur Vercel) ; YouTube n'est pas téléchargeable depuis le site (liens verrouillés sur l'IP du serveur). Pour YouTube, utilisez le script en ligne de commande ci-dessous.
+
+## 💻 Version ligne de commande
+
 🔧 Installation et configuration
 1. Prérequis
 bash# Installer Python (si pas déjà installé)

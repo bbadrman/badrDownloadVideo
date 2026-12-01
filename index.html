@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Badr Download Video</title>
+  <meta name="description" content="Téléchargez des vidéos YouTube, TikTok, Instagram, X, Facebook, Vimeo et plus de 1000 sites.">
+  <style>
+    :root {
+      --bg: #0e0f13; --panel: #171920; --line: #262933; --text: #ecedf1;
+      --muted: #8b8f9c; --accent: #ff4d4d; --accent-2: #ff7a45; --ok: #3ecf8e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    main { width: 100%; max-width: 760px; padding: 64px 20px 40px; flex: 1; }
+    h1 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 8px; letter-spacing: -0.02em; }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); margin: 0 0 32px; }
+    form { display: flex; gap: 10px; }
+    input[type=url] {
+      flex: 1; padding: 14px 16px; border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--text); font-size: 16px; outline: none;
+    }
+    input[type=url]:focus { border-color: var(--accent); }
+    button {
+      padding: 14px 22px; border: 0; border-radius: 12px; cursor: pointer; font-weight: 600;
+      font-size: 16px; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+    button:disabled { opacity: .6; cursor: wait; }
+    .platforms { margin-top: 14px; color: var(--muted); font-size: 14px; }
+    .msg { margin-top: 24px; padding: 14px 16px; border-radius: 12px; background: #2a1517; color: #ffb4b4; display: none; }
+    .card { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: none; }
+    .head { display: flex; gap: 16px; padding: 16px; border-bottom: 1px solid var(--line); }
+    .head img { width: 168px; aspect-ratio: 16/9; object-fit: cover; border-radius: 10px; background: #000; flex-shrink: 0; }
+    .head h2 { font-size: 18px; margin: 0 0 6px; line-height: 1.3; }
+    .meta { color: var(--muted); font-size: 14px; }
+    .section { padding: 16px; }
+    .section + .section { border-top: 1px solid var(--line); }
+    .section h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+    .row + .row { border-top: 1px dashed var(--line); }
+    .tag { font-weight: 600; }
+    .tag small { color: var(--muted); font-weight: 400; margin-left: 8px; }
+    a.dl {
+      text-decoration: none; color: #fff; background: #23262f; border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 10px; font-size: 14px; font-weight: 600;
+    }
+    a.dl:hover { border-color: var(--ok); color: var(--ok); }
+    .empty { color: var(--muted); font-size: 14px; }
+    .spinner { width: 18px; height: 18px; border: 2px solid #fff6; border-top-color: #fff; border-radius: 50%; display: inline-block; animation: spin .8s linear infinite; vertical-align: -3px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .tips { margin-top: 36px; color: var(--muted); font-size: 14px; }
+    .tips li { margin-bottom: 4px; }
+    footer { padding: 24px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 560px) {
+      form { flex-direction: column; }
+      .head { flex-direction: column; }
+      .head img { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🎬 Badr <span>Download</span> Video</h1>
+    <p class="sub">Collez le lien d'une vidéo pour obtenir les fichiers vidéo, audio et sous-titres.</p>
+
+    <form id="form">
+      <input type="url" id="url" placeholder="https://www.youtube.com/watch?v=…" required autocomplete="off">
+      <button id="btn" type="submit">Analyser</button>
+    </form>
+    <p class="platforms">YouTube · TikTok · Instagram · X/Twitter · Facebook · Vimeo · Dailymotion · +1000 sites</p>
+
+    <div class="msg" id="msg"></div>
+
+    <div class="card" id="card">
+      <div class="head">
+        <img id="thumb" alt="">
+        <div>
+          <h2 id="title"></h2>
+          <div class="meta" id="meta"></div>
+        </div>
+      </div>
+      <div class="section" id="notice" style="display:none"><p class="empty">⚠️ YouTube verrouille ses liens de téléchargement sur l'adresse IP du serveur et sépare l'image du son : le téléchargement direct n'est pas possible depuis ce site. Les informations ci-dessus restent disponibles.</p></div>
+      <div class="section dl-part"><h3>🎥 Vidéo</h3><div id="video"></div></div>
+      <div class="section dl-part"><h3>🎵 Audio seulement</h3><div id="audio"></div></div>
+      <div class="section dl-part"><h3>📝 Sous-titres</h3><div id="subs"></div></div>
+    </div>
+
+    <ul class="tips">
+      <li>💡 Si le téléchargement s'ouvre dans un onglet, faites clic droit → « Enregistrer sous ».</li>
+      <li>⚖️ Respectez les droits d'auteur : ne téléchargez que des contenus que vous avez le droit d'utiliser.</li>
+    </ul>
+  </main>
+  <footer>Créé par Badr Bechtioui · propulsé par yt-dlp</footer>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+    const fmtSize = (b) => b ? (b / 1048576).toFixed(1) + " Mo" : "";
+    const fmtDur = (s) => {
+      if (!s) return "";
+      s = Math.round(s);
+      const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = String(s % 60).padStart(2, "0");
+      return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
+    };
+    const fmtDate = (d) => d && d.length === 8 ? `${d.slice(6)}/${d.slice(4, 6)}/${d.slice(0, 4)}` : "";
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    function row(label, detail, href, name) {
+      return `<div class="row"><span class="tag">${esc(label)}<small>${esc(detail)}</small></span>
+        <a class="dl" href="${esc(href)}" download="${esc(name)}" target="_blank" rel="noopener noreferrer">Télécharger</a></div>`;
+    }
+
+    function render(d) {
+      const safe = (d.title || "video").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 80);
+      $("title").textContent = d.title || "Sans titre";
+      $("thumb").src = d.thumbnail || "";
+      $("thumb").style.display = d.thumbnail ? "" : "none";
+      $("meta").innerHTML = [
+        d.uploader && "👤 " + esc(d.uploader),
+        d.duration && "⏱️ " + fmtDur(d.duration),
+        d.view_count != null && "👀 " + Number(d.view_count).toLocaleString("fr-FR") + " vues",
+        d.upload_date && "📅 " + fmtDate(d.upload_date),
+        d.extractor && "🌐 " + esc(d.extractor),
+      ].filter(Boolean).join(" · ");
+
+      $("video").innerHTML = d.video.length
+        ? d.video.map(v => row(v.height ? v.height + "p" : "Original", `${v.ext} ${fmtSize(v.filesize)}`, v.url, `${safe}.${v.ext}`)).join("")
+        : `<p class="empty">Aucun fichier vidéo direct disponible.</p>`;
+      $("audio").innerHTML = d.audio.length
+        ? d.audio.map(a => row(a.abr ? Math.round(a.abr) + " kbps" : "Audio", `${a.ext} ${fmtSize(a.filesize)}`, a.url, `${safe}.${a.ext}`)).join("")
+        : `<p class="empty">Aucune piste audio séparée.</p>`;
+      $("subs").innerHTML = d.subtitles.length
+        ? d.subtitles.map(s => row(s.lang.toUpperCase(), `${s.ext}${s.auto ? " · automatique" : ""}`, s.url, `${safe}.${s.lang}.${s.ext}`)).join("")
+        : `<p class="empty">Aucun sous-titre FR/EN.</p>`;
+      const yt = (d.extractor || "").toLowerCase().startsWith("youtube");
+      $("notice").style.display = yt ? "" : "none";
+      document.querySelectorAll(".dl-part").forEach(el => el.style.display = yt ? "none" : "");
+      $("card").style.display = "block";
+    }
+
+    $("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const btn = $("btn"), msg = $("msg");
+      msg.style.display = "none";
+      $("card").style.display = "none";
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span> Analyse…';
+      try {
+        const res = await fetch("/api/info?url=" + encodeURIComponent($("url").value.trim()));
+        const data = await res.json().catch(() => ({ error: "Réponse invalide du serveur." }));
+        if (!res.ok) throw new Error(data.error || "Erreur " + res.status);
+        render(data);
+      } catch (err) {
+        msg.textContent = "❌ " + err.message;
+        msg.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Analyser";
+      }
+    });
+  </script>
+</body>
+</html>
