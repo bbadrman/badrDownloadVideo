@@ -3,8 +3,54 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Badr Download Video</title>
-  <meta name="description" content="Téléchargez des vidéos YouTube, TikTok, Instagram, X, Facebook, Vimeo et plus de 1000 sites.">
+  <title>Télécharger vidéo TikTok, Instagram, X – Badr Download Video</title>
+  <meta name="description" content="Téléchargez gratuitement vidéos, audio et sous-titres depuis TikTok, Instagram, X/Twitter, Facebook, Vimeo et 1000+ sites. Collez le lien, c'est prêt.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="author" content="Badr Bechtioui">
+  <meta name="theme-color" content="#0e0f13">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://badr-download-video.vercel.app/">
+  <link rel="alternate" hreflang="fr" href="https://badr-download-video.vercel.app/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎬</text></svg>">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Badr Download Video">
+  <meta property="og:url" content="https://badr-download-video.vercel.app/">
+  <meta property="og:image" content="https://badr-download-video.vercel.app/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:alt" content="Badr Download Video : téléchargez vidéo, audio et sous-titres depuis TikTok, Instagram, X et 1000+ sites">
+  <meta property="og:title" content="Badr Download Video – Téléchargeur de vidéos gratuit">
+  <meta property="og:description" content="Vidéo, audio et sous-titres depuis TikTok, Instagram, X, Facebook, Vimeo et 1000+ sites. Gratuit, sans inscription.">
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://badr-download-video.vercel.app/og-image.png">
+  <meta name="twitter:image:alt" content="Badr Download Video : téléchargez vidéo, audio et sous-titres depuis TikTok, Instagram, X et 1000+ sites">
+  <meta name="twitter:title" content="Badr Download Video – Téléchargeur de vidéos gratuit">
+  <meta name="twitter:description" content="Vidéo, audio et sous-titres depuis TikTok, Instagram, X, Facebook, Vimeo et 1000+ sites.">
+
+  <!-- Données structurées -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Badr Download Video",
+    "url": "https://badr-download-video.vercel.app/",
+    "image": "https://badr-download-video.vercel.app/og-image.png",
+    "description": "Outil web gratuit pour récupérer les fichiers vidéo, audio et sous-titres d'une vidéo TikTok, Instagram, X/Twitter, Facebook, Vimeo, Dailymotion et de plus de 1000 sites, à partir de son lien.",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Tous (navigateur web)",
+    "inLanguage": "fr",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+    "featureList": ["Téléchargement vidéo", "Extraction audio", "Téléchargement des sous-titres"],
+    "author": { "@type": "Person", "name": "Badr Bechtioui" }
+  }
+  </script>
   <style>
     :root {
       --bg: #0e0f13; --panel: #171920; --line: #262933; --text: #ecedf1;
@@ -55,6 +101,16 @@
     @keyframes spin { to { transform: rotate(360deg); } }
     .tips { margin-top: 36px; color: var(--muted); font-size: 14px; }
     .tips li { margin-bottom: 4px; }
+    .faq { margin-top: 48px; }
+    .faq h2 { font-size: 22px; margin: 0 0 16px; letter-spacing: -0.01em; }
+    .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .faq details + details { margin-top: 10px; }
+    .faq summary { cursor: pointer; font-weight: 600; list-style: none; }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary::after { content: "+"; float: right; color: var(--muted); }
+    .faq details[open] summary::after { content: "−"; }
+    .faq summary h3 { display: inline; font-size: 16px; margin: 0; }
+    .faq details p { margin: 10px 0 0; color: var(--muted); font-size: 15px; }
     footer { padding: 24px; color: var(--muted); font-size: 13px; }
     @media (max-width: 560px) {
       form { flex-direction: column; }
@@ -62,6 +118,62 @@
       .head img { width: 100%; }
     }
   </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "🎥 Vidéo</h3><div id=\"video\"></div></div>\n      <div class=\"section dl-part\"><h3>🎵 Audio seulement</h3><div id=\"audio\"></div></div>\n      <div class=\"section dl-part\"><h3>📝 Sous-titres</h3><div id=\"subs\"></div></div>\n    </div>\n\n    <ul class=\"tips\">\n      <li>💡 Si le téléchargement s'ouvre dans un onglet, faites clic droit → « Enregistrer sous ».</li>\n      <li>⚖️ Respectez les droits d'auteur : ne téléchargez que des contenus que vous avez le droit d'utiliser.</li>\n    </ul>\n\n    <section class=\"faq\" aria-labelledby=\"faq-title\">\n      <h2 id=\"faq-title\">Questions fréquentes</h2>\n\n      <details>\n        <summary><h3>Comment télécharger une vidéo TikTok, Instagram ou X ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Copiez le lien de la vidéo, collez-le dans le champ ci-dessus puis cliquez sur « Analyser ». Les formats disponibles s'affichent : choisissez la qualité vidéo, l'audio seul ou les sous-titres, puis cliquez sur « Télécharger »."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Badr Download Video est-il gratuit ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui. L'outil est entièrement gratuit, sans inscription et sans logiciel à installer : il fonctionne directement dans le navigateur, sur ordinateur comme sur mobile."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quels sites sont pris en charge ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TikTok, Instagram, X (Twitter), Facebook, Vimeo, Dailymotion et plus de 1000 autres sites compatibles avec yt-dlp. YouTube n'est pas téléchargeable depuis le site, car ses liens sont verrouillés sur l'adresse IP du serveur."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Puis-je récupérer uniquement l'audio ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oui, quand le site source propose une piste audio séparée, elle apparaît dans la rubrique « Audio seulement ». Le fichier est fourni dans son format d'origine (souvent M4A ou WebM) : il n'y a pas de conversion en MP3."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Les vidéos sont-elles stockées sur vos serveurs ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Non. Le serveur lit seulement les informations de la vidéo ; le fichier est téléchargé directement par votre navigateur depuis le site d'origine. Rien n'est enregistré de notre côté."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Est-il légal de télécharger une vidéo ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cela dépend des droits sur le contenu. Ne téléchargez que des vidéos dont vous êtes l'auteur, qui sont sous licence libre ou pour lesquelles vous avez l'autorisation, et respectez les conditions d'utilisation de chaque plateforme."
+      }
+    }
+  ]
+}
+  </script>
 </head>
 <body>
   <main>
@@ -94,6 +206,40 @@
       <li>💡 Si le téléchargement s'ouvre dans un onglet, faites clic droit → « Enregistrer sous ».</li>
       <li>⚖️ Respectez les droits d'auteur : ne téléchargez que des contenus que vous avez le droit d'utiliser.</li>
     </ul>
+
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">Questions fréquentes</h2>
+
+      <details>
+        <summary><h3>Comment télécharger une vidéo TikTok, Instagram ou X ?</h3></summary>
+        <p>Copiez le lien de la vidéo, collez-le dans le champ ci-dessus puis cliquez sur « Analyser ». Les formats disponibles s'affichent : choisissez la qualité vidéo, l'audio seul ou les sous-titres, puis cliquez sur « Télécharger ».</p>
+      </details>
+
+      <details>
+        <summary><h3>Badr Download Video est-il gratuit ?</h3></summary>
+        <p>Oui. L'outil est entièrement gratuit, sans inscription et sans logiciel à installer : il fonctionne directement dans le navigateur, sur ordinateur comme sur mobile.</p>
+      </details>
+
+      <details>
+        <summary><h3>Quels sites sont pris en charge ?</h3></summary>
+        <p>TikTok, Instagram, X (Twitter), Facebook, Vimeo, Dailymotion et plus de 1000 autres sites compatibles avec yt-dlp. YouTube n'est pas téléchargeable depuis le site, car ses liens sont verrouillés sur l'adresse IP du serveur.</p>
+      </details>
+
+      <details>
+        <summary><h3>Puis-je récupérer uniquement l'audio ?</h3></summary>
+        <p>Oui, quand le site source propose une piste audio séparée, elle apparaît dans la rubrique « Audio seulement ». Le fichier est fourni dans son format d'origine (souvent M4A ou WebM) : il n'y a pas de conversion en MP3.</p>
+      </details>
+
+      <details>
+        <summary><h3>Les vidéos sont-elles stockées sur vos serveurs ?</h3></summary>
+        <p>Non. Le serveur lit seulement les informations de la vidéo ; le fichier est téléchargé directement par votre navigateur depuis le site d'origine. Rien n'est enregistré de notre côté.</p>
+      </details>
+
+      <details>
+        <summary><h3>Est-il légal de télécharger une vidéo ?</h3></summary>
+        <p>Cela dépend des droits sur le contenu. Ne téléchargez que des vidéos dont vous êtes l'auteur, qui sont sous licence libre ou pour lesquelles vous avez l'autorisation, et respectez les conditions d'utilisation de chaque plateforme.</p>
+      </details>
+    </section>
   </main>
   <footer>Créé par Badr Bechtioui · propulsé par yt-dlp</footer>
 
@@ -118,6 +264,7 @@
       const safe = (d.title || "video").replace(/[\\/:*?"<>|]+/g, "_").slice(0, 80);
       $("title").textContent = d.title || "Sans titre";
       $("thumb").src = d.thumbnail || "";
+      $("thumb").alt = d.title ? "Miniature : " + d.title : "Miniature de la vidéo";
       $("thumb").style.display = d.thumbnail ? "" : "none";
       $("meta").innerHTML = [
         d.uploader && "👤 " + esc(d.uploader),
