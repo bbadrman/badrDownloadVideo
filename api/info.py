@@ -111,6 +111,12 @@ class handler(BaseHTTPRequestHandler):
             self._send(200, extract(url))
         except yt_dlp.utils.DownloadError as e:
             msg = str(e).replace("ERROR: ", "")
+            if "confirm you" in msg and "bot" in msg:
+                msg = ("YouTube bloque les serveurs d'hébergement (Vercel) et demande une connexion. "
+                       "Les vidéos YouTube ne peuvent pas être analysées depuis ce site : "
+                       "utilisez le script video_downloader.py sur votre ordinateur.")
+            elif "logged-in" in msg or "login" in msg.lower():
+                msg = "Ce site exige d'être connecté à un compte : la vidéo n'est pas accessible publiquement."
             self._send(422, {"error": msg[:400]})
         except Exception as e:  # noqa: BLE001
             self._send(500, {"error": f"Erreur interne : {e}"[:400]})
